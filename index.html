@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitMagra · Javier Flórez · Mes 02 · Ciclado</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080f08;--bg2:#0d170d;--surface:#111e11;--card:#182818;--card2:#1e321e;--accent:#7ed957;--acc-dim:rgba(126,217,87,.14);--acc-dark:#52a82a;--text:#eeede6;--dim:#8fa08f;--muted:#506050;--border:#1d301d;--warn:#f0a030;--err:#e06060;--info:#60b0e0;--pink:#e090c0;--gold:#e0c060;--radius:12px;--rsm:8px;}
+[data-theme="light"]{--bg:#f4f1ea;--bg2:#ede9e1;--surface:#fff;--card:#fff;--card2:#f0ece4;--accent:#3a8a3a;--acc-dim:rgba(58,138,58,.12);--acc-dark:#286028;--text:#141414;--dim:#505050;--muted:#888;--border:#dedad2;--warn:#b87020;--err:#c03030;--info:#1860a0;--pink:#b04080;--gold:#9a7a10;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65;min-height:100vh;transition:background .35s,color .35s;}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+em{font-style:italic;color:var(--accent);}
+strong{font-weight:600;}
+
+.hdr{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);backdrop-filter:blur(10px);}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:920px;margin:0 auto;padding:11px 20px;}
+.logo-row{display:flex;align-items:center;gap:10px;}
+.logo-fm{font-family:'Playfair Display',serif;font-weight:900;font-size:19px;color:var(--text);letter-spacing:-.02em;}
+.logo-fm span{color:var(--accent);}
+.badge-mes{background:var(--accent);color:#060e06;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;}
+.theme-btn{background:var(--card);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(20deg);}
+
+.nav{position:sticky;top:60px;z-index:99;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nav-in{display:flex;gap:2px;max-width:920px;margin:0 auto;padding:6px 12px;min-width:max-content;}
+.tab-btn{background:none;border:none;color:var(--dim);font-family:inherit;font-size:13px;font-weight:500;padding:8px 13px;border-radius:var(--rsm);cursor:pointer;white-space:nowrap;transition:.2s;display:flex;align-items:center;gap:5px;}
+.tab-btn:hover{color:var(--text);background:var(--acc-dim);}
+.tab-btn.active{color:#060e06;background:var(--accent);font-weight:600;}
+
+.wrap{max-width:920px;margin:0 auto;padding:24px 20px 80px;}
+.tab-pane{display:none;animation:fade .4s ease;}
+.tab-pane.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+.hero{text-align:center;padding:18px 0 26px;}
+.hero h1{font-size:34px;font-weight:900;margin-bottom:6px;}
+.hero .sub{color:var(--dim);font-size:14px;}
+.hero .name{color:var(--accent);}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;}
+.card-acc{border-left:3px solid var(--accent);}
+.card h2{font-size:22px;margin-bottom:4px;}
+.card h3{font-size:17px;margin:18px 0 8px;color:var(--accent);}
+.card h3:first-child{margin-top:0;}
+.section-lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px;}
+.lead{color:var(--dim);font-size:14.5px;margin-bottom:10px;}
+p{margin-bottom:10px;}
+ul,ol{margin:0 0 12px 20px;}
+li{margin-bottom:6px;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+@media(max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr;}}
+@media(max-width:440px){.grid3,.grid4{grid-template-columns:1fr;}}
+
+.stat{background:var(--card2);border:1px solid var(--border);border-radius:var(--rsm);padding:14px;text-align:center;}
+.stat .num{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--accent);}
+.stat .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-top:2px;}
+
+.eq-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.eq-row:last-child{border-bottom:none;}
+.eq-row .v{font-family:'Playfair Display',serif;font-weight:700;color:var(--accent);font-size:16px;}
+.eq-prom{background:var(--acc-dim);border-radius:var(--rsm);padding:12px 14px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;}
+.eq-prom .v{font-size:22px;color:var(--accent);font-family:'Playfair Display',serif;font-weight:900;}
+
+.chip{display:inline-block;background:var(--acc-dim);color:var(--accent);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:14px;margin:2px 3px 2px 0;}
+.chip-w{background:rgba(240,160,48,.14);color:var(--warn);}
+.chip-i{background:rgba(96,176,224,.14);color:var(--info);}
+.chip-p{background:rgba(224,144,192,.14);color:var(--pink);}
+
+.callout{background:var(--acc-dim);border-left:3px solid var(--accent);border-radius:0 var(--rsm) var(--rsm) 0;padding:13px 15px;margin:14px 0;font-size:14px;}
+.callout.warn{background:rgba(240,160,48,.1);border-color:var(--warn);}
+.callout.info{background:rgba(96,176,224,.1);border-color:var(--info);}
+.callout .ct{font-weight:600;color:var(--accent);display:block;margin-bottom:3px;}
+.callout.warn .ct{color:var(--warn);}
+.callout.info .ct{color:var(--info);}
+
+.quote{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:var(--text);text-align:center;padding:16px 24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:18px 0;line-height:1.5;}
+.quote small{display:block;font-family:'DM Sans';font-style:normal;font-size:12px;color:var(--muted);margin-top:6px;}
+
+.chart-box{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0;}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;}
+.chart-head .from{font-size:13px;color:var(--dim);}
+.chart-head .to{text-align:right;}
+.chart-head .to .big{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--accent);line-height:1;}
+.chart-head .to small{font-size:11px;color:var(--dim);}
+.svg-chart{width:100%;height:auto;display:block;}
+.wk-legend{display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;color:var(--muted);}
+
+.prog-wrap{margin:16px 0;}
+.prog-lbls{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:5px;}
+.prog-bar{height:9px;background:var(--card2);border-radius:6px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--acc-dark),var(--accent));border-radius:6px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);}
+
+.sess-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
+.sess-row:last-child{border-bottom:none;}
+.sess-dot{width:30px;height:30px;border-radius:50%;background:var(--card2);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--accent);flex-shrink:0;cursor:pointer;transition:.2s;}
+.sess-dot.done{background:var(--accent);color:#060e06;}
+.sess-row .d{font-size:13.5px;}
+.sess-row .d small{color:var(--dim);display:block;font-size:11.5px;}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;}
+.tbl th{text-align:left;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid var(--border);}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl .ev{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap;}
+.ev-A{background:rgba(126,217,87,.18);color:var(--accent);}
+.ev-M{background:rgba(240,160,48,.16);color:var(--warn);}
+.ev-B{background:rgba(96,176,224,.16);color:var(--info);}
+
+.foot{text-align:center;padding:24px 0 0;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:20px;}
+.foot a{color:var(--accent);}
+
+.back-top{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#060e06;border:none;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:90;box-shadow:0 4px 14px rgba(0,0,0,.3);}
+.back-top.vis{opacity:1;pointer-events:auto;}
+
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#060e06;font-weight:700;padding:12px 22px;border-radius:var(--rsm);font-size:14px;margin-top:8px;}
+.wa-btn:hover{text-decoration:none;background:var(--acc-dark);color:#fff;}
+
+.ex-block{background:var(--card2);border:1px solid var(--border);border-radius:var(--rsm);padding:13px 15px;margin-bottom:10px;}
+.ex-block .bi-tag{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;}
+.ex-name{font-weight:600;font-size:15px;margin:3px 0 6px;}
+.ex-chips{margin-bottom:6px;}
+.ex-cue{font-size:12.5px;color:var(--dim);margin-bottom:8px;}
+.yt-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--accent);background:var(--acc-dim);padding:5px 11px;border-radius:14px;cursor:pointer;border:none;font-family:inherit;font-weight:600;}
+.yt-frame{margin-top:10px;display:none;}
+.yt-frame.open{display:block;}
+.yt-frame iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:var(--rsm);}
+
+.sub-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.sub-btn{background:var(--card2);border:1px solid var(--border);color:var(--dim);font-family:inherit;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:var(--rsm);cursor:pointer;transition:.2s;}
+.sub-btn.active{background:var(--accent);color:#060e06;border-color:var(--accent);}
+.sub-pane{display:none;}
+.sub-pane.active{display:block;animation:fade .3s;}
+
+.day-hdr{display:flex;align-items:center;justify-content:space-between;background:var(--acc-dim);border-radius:var(--rsm);padding:10px 14px;margin-bottom:12px;}
+.day-hdr .dt{font-family:'Playfair Display';font-weight:700;font-size:16px;color:var(--accent);}
+.day-hdr .dl{font-size:11px;color:var(--dim);}
+
+.code-box{background:var(--card2);border:1px dashed var(--accent);border-radius:var(--rsm);padding:12px 16px;text-align:center;margin:12px 0;}
+.code-box .cd{font-family:'Playfair Display';font-size:18px;font-weight:700;color:var(--accent);letter-spacing:.04em;}
+.code-box small{color:var(--dim);font-size:11px;}
+
+/* MEAL TIMELINE */
+.kcal-banner{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:14px 0;}
+.kcal-banner .big{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--accent);line-height:1;}
+.kcal-banner .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-top:3px;}
+.kcal-banner .r{text-align:right;}
+.kcal-banner .r .big{font-size:24px;color:var(--gold);}
+.meal{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+.meal:last-child{border-bottom:none;}
+.meal-n{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--accent);line-height:1;flex-shrink:0;width:30px;text-align:center;opacity:.85;}
+.meal-body{flex:1;}
+.meal-t{font-weight:600;font-size:15.5px;margin-bottom:1px;}
+.meal-time{font-size:11.5px;color:var(--muted);margin-bottom:7px;}
+.meal-body ul{margin:0 0 0 2px;list-style:none;}
+.meal-body li{position:relative;padding-left:16px;margin-bottom:5px;font-size:13.5px;color:var(--text);}
+.meal-body li::before{content:"—";position:absolute;left:0;color:var(--accent);}
+.meal-body li .why{color:var(--dim);font-size:12.5px;}
+.meal-macros{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;}
+.mm{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--acc-dim);color:var(--accent);}
+.mm-c{background:rgba(240,160,48,.14);color:var(--warn);}
+.mm-g{background:rgba(96,176,224,.14);color:var(--info);}
+.cook-note{background:rgba(224,144,192,.08);border-left:3px solid var(--pink);border-radius:0 var(--rsm) var(--rsm) 0;padding:11px 14px;margin:12px 0;font-size:13px;}
+.cook-note .ct{font-weight:600;color:var(--pink);display:block;margin-bottom:2px;font-size:12px;}
+
+/* CARB CYCLING — nuevos estilos Mes 02 */
+.cycle-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0;}
+.cyc-day{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--border);border-radius:var(--rsm);padding:12px 14px;border-left:4px solid var(--muted);}
+.cyc-day.hi{border-left-color:var(--accent);}
+.cyc-day.lo{border-left-color:var(--err);}
+.cyc-day.mod{border-left-color:var(--warn);}
+.cyc-day.zero{border-left-color:#9060d0;}
+.cyc-day.modhi{border-left-color:var(--gold);}
+.cyc-badge{font-family:'Playfair Display';font-weight:900;font-size:20px;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--card);color:var(--accent);}
+.cyc-info{flex:1;min-width:0;}
+.cyc-info .cn{font-weight:600;font-size:14px;}
+.cyc-info .cd{font-size:11.5px;color:var(--dim);}
+.cyc-kcal{text-align:right;flex-shrink:0;}
+.cyc-kcal .k{font-family:'Playfair Display';font-weight:700;font-size:16px;color:var(--text);}
+.cyc-kcal .delta{font-size:10.5px;font-weight:700;}
+.delta.up{color:var(--accent);}
+.delta.down{color:var(--err);}
+.load-tag{display:inline-block;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:9px;letter-spacing:.04em;text-transform:uppercase;}
+.load-hi{background:rgba(126,217,87,.18);color:var(--accent);}
+.load-lo{background:rgba(224,96,96,.16);color:var(--err);}
+.load-mod{background:rgba(240,160,48,.16);color:var(--warn);}
+.load-zero{background:rgba(144,96,208,.18);color:#b090e0;}
+.load-modhi{background:rgba(224,192,96,.16);color:var(--gold);}
+
+.why-bullet{background:var(--card2);border:1px solid var(--border);border-radius:var(--rsm);padding:12px 15px;margin:12px 0;}
+.why-bullet .wt{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:700;margin-bottom:5px;}
+.why-bullet ul{margin:0 0 0 18px;}
+.why-bullet li{font-size:13px;color:var(--dim);margin-bottom:5px;}
+.why-bullet li strong{color:var(--text);}
+
+.macro-bars{margin:10px 0;}
+.mbar{margin-bottom:9px;}
+.mbar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;}
+.mbar-top .ml{color:var(--dim);}
+.mbar-top .mv{font-weight:600;color:var(--text);}
+.mbar-track{height:7px;background:var(--card);border-radius:5px;overflow:hidden;}
+.mbar-f{height:100%;border-radius:5px;}
+.mbar-f.p{background:var(--accent);}
+.mbar-f.c{background:var(--warn);}
+.mbar-f.g{background:var(--info);}
+
+/* PEAK WEEK */
+.peak-hero{background:linear-gradient(135deg,rgba(126,217,87,.12),rgba(224,192,96,.08));border:1px solid var(--accent);border-radius:var(--radius);padding:24px;margin:14px 0;text-align:center;}
+.peak-hero h2{font-size:28px;color:var(--accent);margin-bottom:8px;}
+.peak-hero .pk-sub{font-size:14px;color:var(--dim);}
+.peak-day{background:var(--card2);border:1px solid var(--border);border-radius:var(--rsm);padding:14px 16px;margin-bottom:10px;border-left:3px solid var(--gold);}
+.peak-day .pd-day{font-family:'Playfair Display';font-weight:700;font-size:15px;color:var(--gold);}
+.peak-day .pd-focus{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px;}
+.timeline-days{display:flex;gap:6px;margin:14px 0;overflow-x:auto;padding-bottom:4px;}
+.tl-day{flex:1;min-width:80px;background:var(--card2);border:1px solid var(--border);border-radius:var(--rsm);padding:10px 8px;text-align:center;}
+.tl-day .tld{font-size:10px;color:var(--muted);text-transform:uppercase;}
+.tl-day .tln{font-family:'Playfair Display';font-weight:700;font-size:13px;color:var(--accent);margin:3px 0;}
+.tl-day .tlx{font-size:10px;color:var(--dim);}
+
+.supp-card{background:var(--card2);border:1px solid var(--border);border-radius:var(--rsm);padding:15px 16px;margin-bottom:11px;position:relative;}
+.supp-card .sp-rank{position:absolute;top:-9px;left:14px;background:var(--accent);color:#060e06;font-weight:700;font-size:11px;padding:2px 10px;border-radius:12px;}
+.supp-card .sp-name{font-weight:600;font-size:15.5px;margin-bottom:2px;margin-top:4px;}
+.supp-card .sp-dose{font-size:12px;color:var(--gold);margin-bottom:6px;}
+.supp-card .sp-why{font-size:13px;color:var(--dim);}
+.supp-prio{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+.prio-1{background:rgba(126,217,87,.2);color:var(--accent);}
+.prio-2{background:rgba(240,160,48,.16);color:var(--warn);}
+.prio-3{background:rgba(96,176,224,.16);color:var(--info);}
+
+.week-prog{display:flex;flex-direction:column;gap:8px;margin:14px 0;}
+.wk-row{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--border);border-radius:var(--rsm);padding:11px 14px;}
+.wk-num{font-family:'Playfair Display';font-weight:900;font-size:18px;color:var(--accent);width:60px;flex-shrink:0;}
+.wk-detail{flex:1;font-size:13.5px;}
+.wk-detail small{color:var(--dim);display:block;font-size:11.5px;}
+.wk-tag{font-size:11px;font-weight:700;color:var(--info);background:rgba(96,176,224,.14);padding:3px 10px;border-radius:12px;white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="logo-row">
+      <span class="logo-fm">Fit<span>Magra</span></span>
+      <span class="badge-mes">Mes 02 · Ciclado</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Cambiar tema">🌙</button>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-in" id="navIn">
+    <button class="tab-btn active" data-tab="resumen">📊 Resumen</button>
+    <button class="tab-btn" data-tab="entrena">🏋️ Entrena</button>
+    <button class="tab-btn" data-tab="nutricion">🥗 Nutrición</button>
+    <button class="tab-btn" data-tab="cardio">⚡ Cardio Ayuno</button>
+    <button class="tab-btn" data-tab="peak">🔥 Peak Week</button>
+    <button class="tab-btn" data-tab="suplementos">💊 Suplementos</button>
+    <button class="tab-btn" data-tab="cerrar">🎯 Cerrar Mes</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ===================== RESUMEN ===================== -->
+<section class="tab-pane active" id="resumen">
+  <div class="hero">
+    <h1>El <span class="name">Ciclado</span> de Javier</h1>
+    <p class="sub">Mes 02 · Ciclado de carbohidratos · Definición avanzada pre-boda</p>
+  </div>
+
+  <div class="card card-acc">
+    <span class="section-lbl">Dónde estás hoy</span>
+    <p class="lead">El reset del Mes 01 funcionó mejor de lo esperado. Sin café, tu mitocondria volvió a producir energía real: reportas más fuerza, mejor rendimiento, cambios visibles en el músculo y en el porcentaje de grasa, y hasta mejor libido. Bajaste de <strong>74,7 kg a 72,6 kg</strong> en un solo mes, secando grasa mientras conservabas — y hasta ganabas — músculo. Ese es el terreno perfecto para subir el nivel.</p>
+    <div class="quote">
+      "El primer mes reparó el motor. Este mes le enseñamos a rugir. Faltan 4 semanas para que digas «sí» — vamos a llegar en tu mejor versión."
+      <small>— Filosofía FitMagra</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">Lo que lograste en el Mes 01</span>
+    <div class="grid4">
+      <div class="stat"><div class="num">−2,1</div><div class="lbl">kg en 30 días</div></div>
+      <div class="stat"><div class="num">+</div><div class="lbl">fuerza y músculo</div></div>
+      <div class="stat"><div class="num">ATP</div><div class="lbl">energía sin café</div></div>
+      <div class="stat"><div class="num">↑</div><div class="lbl">libido y ánimo</div></div>
+    </div>
+    <div class="callout"><span class="ct">Por qué subió tu energía sin café</span>La cafeína crónica adormece la mitocondria: el cuerpo se acostumbra a un estímulo externo y deja de producir energía por sí mismo. Al retirarla, la mitocondria reactivó su producción natural de ATP. Ahora tienes energía real y estable, no prestada. Sobre esa base construimos el Mes 02.</div>
+  </div>
+
+  <!-- WEIGHT CHART -->
+  <div class="card">
+    <span class="section-lbl">Tu meta de este mes</span>
+    <div class="chart-box">
+      <div class="chart-head">
+        <div class="from">Inicio M1<br><strong style="color:var(--text);font-size:17px;">74,7 kg</strong></div>
+        <div class="to"><div class="big">70 kg</div><small>meta sólida Mes 02</small></div>
+      </div>
+      <svg class="svg-chart" viewBox="0 0 320 150" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="30" x2="320" y2="30" stroke="var(--border)" stroke-width="1"/>
+        <line x1="0" y1="70" x2="320" y2="70" stroke="var(--border)" stroke-width="1"/>
+        <line x1="0" y1="110" x2="320" y2="110" stroke="var(--border)" stroke-width="1"/>
+        <path id="wArea" d="M20,25 L120,55 L220,95 L300,120 L300,150 L20,150 Z" fill="url(#wg)" opacity="0"/>
+        <path id="wLine" d="M20,25 L120,55 L220,95 L300,120" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="700" stroke-dashoffset="700"/>
+        <circle cx="20" cy="25" r="4" fill="var(--accent)"/>
+        <circle cx="120" cy="55" r="4" fill="var(--accent)"/>
+        <circle cx="220" cy="95" r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+        <circle cx="300" cy="120" r="4" fill="var(--gold)"/>
+      </svg>
+      <div class="wk-legend"><span>74,7 · inicio M1</span><span>72,6 · hoy</span><span>~71 · fin M2</span><span>70 · meta</span></div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-lbls"><span>Progreso hacia los 70 kg</span><span>44%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+    <div class="callout warn"><span class="ct">70 sólidos o 71 garantizados</span>Si sigues el plan al pie de la letra — el ciclado, el cardio, las 4 comidas — llegas a <strong>70 kg totalmente sólidos, con masa muscular real</strong>. Sobrado alcanzas los 71. La diferencia entre 71 y 70 está en la disciplina de estas 4 semanas. Exígete y verás resultados que no imaginabas.</div>
+  </div>
+
+  <!-- CARB CYCLING -->
+  <div class="card">
+    <span class="section-lbl">El motor del mes · Ciclado de carbohidratos</span>
+    <p class="lead">Este mes tu cuerpo va a aprender a usar la energía de forma inteligente. Cada día de entreno tiene una carga de carbohidratos distinta — alta, moderada, baja o cero — según lo que vas a exigirle. Vas a sentir en carne propia tres cosas: qué es entrenar lleno de glucógeno, qué es entrenar en déficit, y qué es entrenar sin carbos. Eso se llama <strong>flexibilidad metabólica</strong>, y es lo que separa a un cuerpo entrenado de uno común.</p>
+
+    <div class="cycle-grid">
+      <div class="cyc-day hi">
+        <div class="cyc-badge">1</div>
+        <div class="cyc-info"><div class="cn">Pierna A · Recarga <span class="load-tag load-hi">Carga alta</span></div><div class="cyc-info cd" style="color:var(--dim);font-size:11.5px;">Músculo lleno, fuerza máxima. Tu día de pasta + arroz + atún.</div></div>
+        <div class="cyc-kcal"><div class="k">2.850</div><div class="delta up">+250</div></div>
+      </div>
+      <div class="cyc-day lo">
+        <div class="cyc-badge">2</div>
+        <div class="cyc-info"><div class="cn">Pierna B · Déficit <span class="load-tag load-lo">Carga baja</span></div><div class="cyc-info cd" style="color:var(--dim);font-size:11.5px;">Misma pierna, energía opuesta. Entra el batido mágico.</div></div>
+        <div class="cyc-kcal"><div class="k">2.150</div><div class="delta down">−450</div></div>
+      </div>
+      <div class="cyc-day mod">
+        <div class="cyc-badge">3</div>
+        <div class="cyc-info"><div class="cn">Superior 1 <span class="load-tag load-mod">Moderada</span></div><div class="cyc-info cd" style="color:var(--dim);font-size:11.5px;">El día más sostenible. Déficit suave y equilibrado.</div></div>
+        <div class="cyc-kcal"><div class="k">2.300</div><div class="delta down">−300</div></div>
+      </div>
+      <div class="cyc-day zero">
+        <div class="cyc-badge">4</div>
+        <div class="cyc-info"><div class="cn">Superior 2 · Descarga <span class="load-tag load-zero">Cero carbos</span></div><div class="cyc-info cd" style="color:var(--dim);font-size:11.5px;">Solo proteína y grasa. El día que más enseña.</div></div>
+        <div class="cyc-kcal"><div class="k">2.050</div><div class="delta down">−550</div></div>
+      </div>
+      <div class="cyc-day modhi">
+        <div class="cyc-badge">5</div>
+        <div class="cyc-info"><div class="cn">Cardio + Estabilizadores <span class="load-tag load-modhi">Mod-alta</span></div><div class="cyc-info cd" style="color:var(--dim);font-size:11.5px;">Suda fuerte, comida voluminosa y saciante.</div></div>
+        <div class="cyc-kcal"><div class="k">2.450</div><div class="delta down">−150</div></div>
+      </div>
+    </div>
+    <div class="callout info"><span class="ct">Tu mantenimiento: ~2.600 kcal</span>Con 72,6 kg, tu cuerpo gasta cerca de 2.600 kcal al día en reposo activo. El ciclado juega alrededor de ese número: unos días por encima (recarga), la mayoría por debajo (déficit). El promedio semanal queda en déficit limpio — más el gasto del cardio en ayuno. Resultado: pierdes grasa sin apagar el rendimiento ni perder músculo.</div>
+  </div>
+
+  <!-- CHEAT MEALS -->
+  <div class="card">
+    <span class="section-lbl">Comidas libres · La recompensa estratégica</span>
+    <p class="lead">Este mes tienes <strong>2 comidas libres</strong>, una cada 10 días. No son "trampa": son una herramienta. Un pico calórico puntual reactiva la leptina (la hormona que le avisa al cuerpo que no está en hambruna), lo que mantiene el metabolismo alto durante el déficit. La tercera recompensa es la más grande de todas: <strong>el día de tu boda</strong>.</p>
+    <div class="timeline-days">
+      <div class="tl-day"><div class="tld">Día ~10</div><div class="tln">🍽️ Libre 1</div><div class="tlx">recarga leptina</div></div>
+      <div class="tl-day"><div class="tld">Día ~20</div><div class="tln">🍽️ Libre 2</div><div class="tlx">recarga leptina</div></div>
+      <div class="tl-day"><div class="tld">Día 28</div><div class="tln">💍 Boda</div><div class="tlx">tu peak real</div></div>
+    </div>
+    <div class="callout"><span class="ct">Cómo hacerla bien</span>Una sola comida, no un día entero. Disfrútala sin culpa, come lo que quieras en esa comida, y al siguiente tiempo de comida vuelves al plan exacto. La libre funciona precisamente porque el resto de los días eres disciplinado.</div>
+  </div>
+
+  <div class="foot">
+    <p>FitMagra Systems © 2026 · Plan personalizado</p>
+    <p><a href="https://fitmagra.vercel.app" target="_blank">fitmagra.vercel.app</a> · Mes 02 de 6</p>
+  </div>
+</section>
+
+<!-- ===================== ENTRENA ===================== -->
+<section class="tab-pane" id="entrena">
+  <div class="hero">
+    <h1>Entrena <span class="name">con carga variable</span></h1>
+    <p class="sub">5 días · Máximo 6 ejercicios · Cada sesión con su energía</p>
+  </div>
+
+  <div class="card card-acc">
+    <span class="section-lbl">La lógica del entrenamiento</span>
+    <p class="lead">Este mes entrenas 5 días con una estructura pensada para el ciclado: <strong>2 días de pierna</strong> (uno cargado, uno en déficit), <strong>2 días de tren superior</strong> (empuje y jalón) y <strong>1 día de cardio + estabilizadores</strong>. Las sesiones son cortas y densas — máximo 6 ejercicios — porque la intensidad y la calidad importan más que la duración cuando estás secando grasa. Cada ejercicio usa tu equipamiento: multigimnasio FT-8500, barra olímpica, mancuernas, TRX, balones y cuerdas.</p>
+    <div class="grid3">
+      <div class="stat"><div class="num">5</div><div class="lbl">días / semana</div></div>
+      <div class="stat"><div class="num">RIR 1-2</div><div class="lbl">esfuerzo</div></div>
+      <div class="stat"><div class="num">≤6</div><div class="lbl">ejercicios/día</div></div>
+    </div>
+  </div>
+
+  <div class="sub-nav" id="entSub">
+    <button class="sub-btn active" data-sub="e1">Día 1 · Pierna A</button>
+    <button class="sub-btn" data-sub="e2">Día 2 · Pierna B</button>
+    <button class="sub-btn" data-sub="e3">Día 3 · Superior 1</button>
+    <button class="sub-btn" data-sub="e4">Día 4 · Superior 2</button>
+    <button class="sub-btn" data-sub="e5">Día 5 · Cardio + Core</button>
+  </div>
+
+  <!-- DÍA 1 -->
+  <div class="sub-pane active" id="e1">
+    <div class="day-hdr"><span class="dt">Día 1 · Pierna A (Fuerza)</span><span class="dl">🟢 Recarga · Músculo lleno</span></div>
+    <div class="callout"><span class="ct">Hoy entrenas cargado</span>Es tu día de mayor fuerza: vienes con pasta, arroz y atún, el músculo lleno de glucógeno. Aprovéchalo para mover las cargas más pesadas de la semana. Configura la barra a <strong>37 kg</strong> y déjala así.</div>
+
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 1 · Fuerza</span>
+      <div class="ex-name">Sentadilla con barra</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">8 reps</span><span class="chip-w">RIR 2</span><span class="chip-p">Barra 37 kg</span></div>
+      <div class="ex-cue">Baja al paralelo, rodillas siguiendo los pies. Empuja con todo el pie. Hoy es el día de darle con fuerza — el glucógeno está de tu lado.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/bEv6CCg2BC8"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 2 · Cadena posterior</span>
+      <div class="ex-name">Peso muerto rumano</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">10 reps</span><span class="chip-w">RIR 2</span><span class="chip-p">Barra 37 kg</span></div>
+      <div class="ex-cue">Cadera atrás, espalda neutra, la barra roza las piernas. Siente el estiramiento del femoral y sube apretando glúteo.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/2SHsk9AzdjA"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 3 · Empuje</span>
+      <div class="ex-name">Prensa de pierna (FT-8500)</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 reps</span><span class="chip-w">RIR 2</span><span class="chip-p">Multigimnasio</span></div>
+      <div class="ex-cue">Pies a la anchura de hombros. Baja controlado hasta 90° de rodilla, empuja sin bloquear. Volumen pesado para el cuádriceps.</div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 4 · Aislamiento cuádriceps</span>
+      <div class="ex-name">Extensión de cuádriceps (FT-8500)</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">15 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">Multigimnasio</span></div>
+      <div class="ex-cue">Aprieta el cuádriceps 1 segundo en el tope. Baja lento. Bombeo de definición.</div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 5 · Aislamiento femoral</span>
+      <div class="ex-name">Curl femoral (FT-8500)</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">15 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">Multigimnasio</span></div>
+      <div class="ex-cue">Jala lento, aprieta el femoral al cerrar. No arquees la espalda.</div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 6 · Pantorrilla</span>
+      <div class="ex-name">Elevación de pantorrilla de pie</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">20 reps</span><span class="chip-w">RIR 1</span></div>
+      <div class="ex-cue">Rango completo: baja el talón por debajo del escalón y sube hasta la punta. Pausa 1 seg arriba. Con mancuerna o disco para carga.</div>
+    </div>
+    <div class="callout info"><span class="ct">Cardio del día</span>Ligero: 10 min de escalador Zona 2 al terminar. Hoy el protagonista es la fuerza, no la quema.</div>
+  </div>
+
+  <!-- DÍA 2 -->
+  <div class="sub-pane" id="e2">
+    <div class="day-hdr"><span class="dt">Día 2 · Pierna B (Metabólica)</span><span class="dl">🔴 Déficit · Entrenar con poco</span></div>
+    <div class="callout warn"><span class="ct">Hoy entrenas en déficit</span>Vas a sentir lo que es entrenar con poco combustible. Es incómodo y es a propósito: aquí se construye la resistencia mental y la flexibilidad metabólica. El batido mágico (salvado de trigo) es tu soporte para sostener la sesión. Más repeticiones, menos peso, más densidad.</div>
+
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 1 · Patrón de sentadilla</span>
+      <div class="ex-name">Sentadilla goblet con mancuerna</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">15 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">Mancuerna</span></div>
+      <div class="ex-cue">Sostén la mancuerna contra el pecho. Baja profundo y controlado. Al ir en déficit, subimos reps y bajamos carga para mantener el estímulo sin agotarte de más.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/MeIiIdhvXT4"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 2 · Unilateral</span>
+      <div class="ex-name">Zancadas con mancuernas</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 c/pierna</span><span class="chip-w">RIR 1</span><span class="chip-p">Mancuernas</span></div>
+      <div class="ex-cue">Paso largo, rodilla trasera casi al suelo, torso erguido. Trabaja glúteo y equilibrio. Alterna piernas.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/QOVaHwm-Q6U"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 3 · Glúteo</span>
+      <div class="ex-name">Hip thrust con barra o disco</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">15 reps</span><span class="chip-w">RIR 1</span></div>
+      <div class="ex-cue">Espalda alta apoyada en el banco, empuja con los talones, aprieta el glúteo 1 seg arriba. El mejor ejercicio para forma del glúteo.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/xDmFkJxPzeM"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 4 · Aislamiento femoral</span>
+      <div class="ex-name">Curl femoral (FT-8500)</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">18 reps</span><span class="chip-w">RIR 0</span><span class="chip-p">Multigimnasio</span></div>
+      <div class="ex-cue">Reps altas hasta cerca del fallo. En déficit buscamos agotar la fibra con volumen, no con carga máxima.</div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 5 · Aislamiento cuádriceps</span>
+      <div class="ex-name">Extensión de cuádriceps (FT-8500)</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">18 reps</span><span class="chip-w">RIR 0</span><span class="chip-p">Multigimnasio</span></div>
+      <div class="ex-cue">Serie descendente en la última: al llegar al fallo, baja el pin y sigue. Quema metabólica pura.</div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 6 · Pantorrilla</span>
+      <div class="ex-name">Elevación de pantorrilla</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">25 reps</span><span class="chip-w">RIR 0</span></div>
+      <div class="ex-cue">Reps altísimas, la pantorrilla responde al volumen. Pausa arriba, estiramiento completo abajo.</div>
+    </div>
+    <div class="callout info"><span class="ct">Cardio del día</span>15 min Zona 2 al terminar. Suave: hoy el cuerpo ya está trabajando duro con poco combustible.</div>
+  </div>
+
+  <!-- DÍA 3 -->
+  <div class="sub-pane" id="e3">
+    <div class="day-hdr"><span class="dt">Día 3 · Superior 1 (Empuje)</span><span class="dl">🟡 Moderado · Pecho · Hombro · Tríceps</span></div>
+    <div class="callout"><span class="ct">Día equilibrado</span>Déficit moderado y tren superior de empuje. El más sostenible de la semana: tienes energía suficiente para empujar bien sin la exigencia extrema de los días de pierna.</div>
+
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 1 · Pecho</span>
+      <div class="ex-name">Press de banca con barra</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">10 reps</span><span class="chip-w">RIR 2</span><span class="chip-p">Barra 27 kg</span></div>
+      <div class="ex-cue">Escápulas retraídas, codos a 45°, baja controlado 2 seg. Empuja explosivo sin bloquear.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/rT7DgCr-3pg"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 2 · Hombro</span>
+      <div class="ex-name">Press militar de pie</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">10 reps</span><span class="chip-w">RIR 2</span><span class="chip-p">Barra o mancuernas</span></div>
+      <div class="ex-cue">Glúteo y abdomen apretados, no arquees la espalda. Sube en línea recta sobre la cabeza.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/2yjwXTZQDDI"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 3 · Pecho TRX</span>
+      <div class="ex-name">TRX push-up (flexión en suspensión)</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 reps</span><span class="chip-w">RIR 2</span><span class="chip-p">TRX</span></div>
+      <div class="ex-cue">Cuerpo en plancha, baja el pecho entre las manos. La inestabilidad del TRX activa el core y los estabilizadores del pecho.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/x7_I5SO_p6k"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 4 · Hombro lateral</span>
+      <div class="ex-name">Elevación lateral con mancuernas</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">15 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">Mancuernas</span></div>
+      <div class="ex-cue">Codos ligeramente flexionados, sube a la altura del hombro, baja controlado. Sin balanceo. Da amplitud al hombro.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/3VcKaXpzqRo"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 5 · Tríceps</span>
+      <div class="ex-name">Extensión de tríceps sobre cabeza (copa)</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">Disco 10 kg</span></div>
+      <div class="ex-cue">Disco a dos manos sobre la cabeza, baja detrás de la nuca y sube. Estira bien el tríceps abajo.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/YbX7Wd8jQ-U"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 6 · Tríceps TRX</span>
+      <div class="ex-name">TRX tricep extension</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">TRX</span></div>
+      <div class="ex-cue">Manos en los agarres, cuerpo inclinado al frente, dobla y extiende solo los codos. Más inclinado = más difícil.</div>
+    </div>
+    <div class="callout info"><span class="ct">Cardio del día</span>20 min Zona 2 al terminar, respiración nasal. Aporta al déficit sin robar recuperación.</div>
+  </div>
+
+  <!-- DÍA 4 -->
+  <div class="sub-pane" id="e4">
+    <div class="day-hdr"><span class="dt">Día 4 · Superior 2 (Jalón)</span><span class="dl">⚫ Descarga · Espalda · Bíceps</span></div>
+    <div class="callout" style="background:rgba(144,96,208,.12);border-color:#9060d0;"><span class="ct" style="color:#b090e0;">Hoy entrenas sin carbos</span>Este es el día que más te va a enseñar. Vienes de descarga total — solo proteína y grasa — y vas a jalar. Es duro, y esa es la lección: tu cuerpo aprende a funcionar oxidando grasa como combustible. Fresas y gelatina te ayudan con el volumen. Ritmo controlado, técnica impecable.</div>
+
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 1 · Espalda vertical</span>
+      <div class="ex-name">Jalón al pecho (FT-8500)</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">10-12 reps</span><span class="chip-w">RIR 2</span><span class="chip-p">Multigimnasio</span></div>
+      <div class="ex-cue">Pecho arriba, codos bajan hacia las costillas. No te cuelgues: la espalda hace el trabajo, no los brazos.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/CAwf7n6Luuc"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 2 · Espalda horizontal</span>
+      <div class="ex-name">Remo sentado (FT-8500)</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">12 reps</span><span class="chip-w">RIR 2</span><span class="chip-p">Multigimnasio</span></div>
+      <div class="ex-cue">Tira hacia el ombligo, aprieta escápulas al final. Tronco erguido, no te eches atrás con el torso.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/GZbfZ033f74"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 3 · Espalda unilateral</span>
+      <div class="ex-name">Jalón unilateral con trapo</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">10 c/lado</span><span class="chip-w">RIR 2</span><span class="chip-p">Multigimnasio + trapo</span></div>
+      <div class="ex-cue">Ancla el trapo al agarre. Jalón con un brazo: corrige asimetrías y activa los estabilizadores de la columna.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/o_oIBWoCcjM"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 4 · Hombro posterior</span>
+      <div class="ex-name">Face pull con cuerda</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">15-20 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">Multigimnasio</span></div>
+      <div class="ex-cue">Jala la cuerda hacia la frente, abre los codos, rota los hombros hacia atrás. Salud del hombro y postura — clave para verte erguido en el traje.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/rep-qVOkqgk"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 5 · Bíceps + antebrazo</span>
+      <div class="ex-name">Zottman curl con mancuernas</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">Mancuernas</span></div>
+      <div class="ex-cue">Sube en supinación (palmas arriba), rota a pronación en el tope y baja así. La bajada trabaja el antebrazo, que da grosor al brazo.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/ZrS379jQGso"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 6 · Bíceps TRX</span>
+      <div class="ex-name">TRX bicep curl</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">TRX</span></div>
+      <div class="ex-cue">Cuerpo inclinado hacia atrás, dobla los codos llevando las manos a las sienes. Ajusta el ángulo según lo que aguantes hoy.</div>
+    </div>
+    <div class="callout info"><span class="ct">Cardio del día</span>20 min Zona 2 suave. En día sin carbos, el cardio ligero acelera la oxidación de grasa sin agotarte.</div>
+  </div>
+
+  <!-- DÍA 5 -->
+  <div class="sub-pane" id="e5">
+    <div class="day-hdr"><span class="dt">Día 5 · Cardio + Estabilizadores</span><span class="dl">🟡 Déficit pequeño · Sudar + Core</span></div>
+    <div class="callout"><span class="ct">El día de sudar y blindar el core</span>Hoy no buscamos cargas pesadas: fortalecemos los músculos estabilizadores (los que sostienen la columna y las articulaciones) y le damos duro al cardio. Un core fuerte mejora todos los demás levantamientos y protege tu espalda. Cierra con el cardio largo — es donde se derrite la grasa.</div>
+
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 1 · Core anti-extensión</span>
+      <div class="ex-name">Plancha con progresión</div>
+      <div class="ex-chips"><span class="chip">4 series</span><span class="chip">45-60 seg</span><span class="chip-w">RIR 1</span></div>
+      <div class="ex-cue">Codos bajo los hombros, cuerpo recto, glúteo y abdomen apretados. No dejes caer la cadera. Cuando aguantes 60 seg fácil, levanta un pie del suelo.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/pSHjTRCQxIw"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 2 · Core anti-rotación</span>
+      <div class="ex-name">Pallof press</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 c/lado</span><span class="chip-w">RIR 1</span><span class="chip-p">Multigimnasio o banda</span></div>
+      <div class="ex-cue">De lado a la polea, extiende los brazos al frente resistiendo la rotación. Pausa 2 seg. El core trabaja para NO girar — esa es la fuerza que protege la columna.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/AH_QZLm_0-s"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 3 · Core estabilidad (abs)</span>
+      <div class="ex-name">Dead bug</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 c/lado</span><span class="chip-w">RIR 1</span></div>
+      <div class="ex-cue">Boca arriba, brazos y piernas al aire. Baja brazo derecho y pierna izquierda a la vez sin arquear la espalda. Coordinación y control profundo del abdomen.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/g_BYB0R-4Ws"></iframe></div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 4 · Abdomen recto (abs)</span>
+      <div class="ex-name">L-sit crunch</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">15 reps</span><span class="chip-w">RIR 0</span></div>
+      <div class="ex-cue">Tumbado, piernas a 90° en el aire, crunch llevando el tronco hacia las rodillas con los brazos extendidos. Abdomen superior e inferior a la vez.</div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 5 · Core rotacional (abs)</span>
+      <div class="ex-name">Rotación de cadera en balón grande</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">10 c/lado</span><span class="chip-p">Balón rojo</span></div>
+      <div class="ex-cue">Sentado en el balón, pies en el suelo, dibuja círculos amplios con la cadera. Activa el core profundo y la zona lumbar.</div>
+    </div>
+    <div class="ex-block">
+      <span class="bi-tag">◆ Ejercicio 6 · Estabilizador espalda</span>
+      <div class="ex-name">TRX inverted row</div>
+      <div class="ex-chips"><span class="chip">3 series</span><span class="chip">12 reps</span><span class="chip-w">RIR 1</span><span class="chip-p">TRX</span></div>
+      <div class="ex-cue">Cuerpo inclinado hacia atrás, tira el pecho hacia las manos. Trabaja espalda, core y estabilizadores del hombro juntos.</div>
+      <button class="yt-btn" onclick="toggleYt(this)">▶ Ver técnica</button>
+      <div class="yt-frame"><iframe loading="lazy" data-src="https://www.youtube.com/embed/s7MqCxVhBQE"></iframe></div>
+    </div>
+    <div class="callout warn"><span class="ct">🔥 El cardio del día · 60-90 min</span>Después de los estabilizadores, el bloque grande de cardio: <strong>mínimo 60 minutos, ideal 75-90</strong>. Escalador, caminata inclinada, cuerda o combinación. Zona 2 (puedes hablar pero con esfuerzo). Este es el día que más suda y más grasa quema de toda la semana. Lleva agua e hidrátate.</div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <span class="section-lbl">Fin de semana · El descanso también construye</span>
+    <p>Los 5 días de entreno van de lunes a viernes. El fin de semana descansas del gimnasio, pero el proceso sigue: <strong>caminata de 8.000-10.000 pasos</strong> y, según la semana, el cardio en ayuno que corresponda (ver pestaña ⚡ Cardio Ayuno). El músculo se construye descansando — dormir 7-8 horas es parte del plan.</p>
+  </div>
+</section>
+
+<!-- ===================== NUTRICION ===================== -->
+<section class="tab-pane" id="nutricion">
+  <div class="hero">
+    <h1>Come según <span class="name">tu ciclo</span></h1>
+    <p class="sub">Ciclado de carbohidratos · Una dieta para cada día · 4 comidas</p>
+  </div>
+
+  <div class="card card-acc">
+    <span class="section-lbl">Cómo funciona tu nutrición este mes</span>
+    <p class="lead">Subimos el nivel. Este mes comes con estrategia de culturista: <strong>ciclas los carbohidratos</strong> según lo que vas a entrenar. Días de recarga, días de déficit, un día sin carbos. Bajamos a <strong>4 comidas</strong> — desayuno, almuerzo (pre-entreno), media tarde (post-entreno) y una comida ligera nocturna — para empezar a acostumbrar tu cuerpo a ventanas de alimentación más definidas. Los carbohidratos que predominan son de <strong>bajo índice glucémico</strong>: papa (mejor fría, por el almidón resistente), avena, legumbres. El arroz se mantiene por sus enzimas que favorecen el uso de grasa.</p>
+    <div class="grid4">
+      <div class="stat"><div class="num">4</div><div class="lbl">comidas/día</div></div>
+      <div class="stat"><div class="num">Bajo IG</div><div class="lbl">carbos</div></div>
+      <div class="stat"><div class="num">Pollo</div><div class="lbl">+ tilapia base</div></div>
+      <div class="stat"><div class="num">🍵</div><div class="lbl">té en cada comida</div></div>
+    </div>
+  </div>
+
+  <!-- 2 PROTOCOLOS -->
+  <div class="card">
+    <span class="section-lbl">Este mes manejas 2 protocolos</span>
+    <div class="grid2">
+      <div class="ex-block" style="border-left:3px solid var(--accent);">
+        <div class="ex-name">🥩 Protocolo 1 · Culturista</div>
+        <div class="ex-cue">La dieta rigurosa con ciclado de carbohidratos. Gramajes exactos, comidas medidas, cada día con su carga. Es la que produce los resultados de escenario. Exige disciplina — y paga en definición.</div>
+      </div>
+      <div class="ex-block" style="border-left:3px solid var(--info);">
+        <div class="ex-name">⏳ Protocolo 2 · Ayuno 12/12</div>
+        <div class="ex-cue">El mismo ciclado, pero concentrando las 4 comidas en una ventana de 12 horas (ej. 8am–8pm) y ayunando las otras 12. El primer escalón hacia el ayuno intermitente.</div>
+      </div>
+    </div>
+    <div class="why-bullet">
+      <div class="wt">Por qué el ayuno 12/12 este mes</div>
+      <ul>
+        <li><strong>Es el puente hacia el 16/8.</strong> Empezamos suave: 12 horas comiendo, 12 ayunando (gran parte durmiendo). Tu cuerpo se adapta sin estrés.</li>
+        <li><strong>Mejora la sensibilidad a la insulina.</strong> Darle al páncreas ventanas de descanso ayuda a que la insulina funcione mejor — justo lo que buscamos con los carbos de bajo índice glucémico.</li>
+        <li><strong>Prepara el terreno.</strong> Dentro de 2 meses, cuando cumplas el trimestre, migramos al 16/8 (16 horas de ayuno, 8 comiendo). Este mes construyes el hábito.</li>
+      </ul>
+    </div>
+    <div class="callout info"><span class="ct">Cómo combinarlos</span>La comida es la misma en ambos protocolos — cambia solo <em>cuándo</em> la comes. Si tu día lo permite, aplica el 12/12 (cierra la última comida a las 8pm y desayuna después de las 8am). Si un día se complica, sigues el Protocolo 1 sin la ventana. Ambos te llevan al mismo lugar.</div>
+  </div>
+
+  <div class="sub-nav" id="nutSub">
+    <button class="sub-btn active" data-sub="nd1">Día 1 · Recarga</button>
+    <button class="sub-btn" data-sub="nd2">Día 2 · Déficit</button>
+    <button class="sub-btn" data-sub="nd3">Día 3 · Moderado</button>
+    <button class="sub-btn" data-sub="nd4">Día 4 · Descarga</button>
+    <button class="sub-btn" data-sub="nd5">Día 5 · Cardio</button>
+    <button class="sub-btn" data-sub="ndG">🍵 Constantes</button>
+  </div>
+
+  <!-- DÍA 1 NUTRICIÓN -->
+  <div class="sub-pane active" id="nd1">
+    <div class="kcal-banner">
+      <div><div class="big">2.850</div><div class="lbl">kcal · Día 1 · Recarga 🟢</div></div>
+      <div class="r"><div class="big">+250</div><div class="lbl">superávit</div></div>
+    </div>
+    <div class="why-bullet">
+      <div class="wt">Por qué hoy comes más (y con más carbos)</div>
+      <ul>
+        <li><strong>Es tu día de pierna pesada.</strong> Sentadilla y peso muerto con barra son el mayor gasto de la semana y el mayor estímulo hormonal — necesitan glucógeno para rendir.</li>
+        <li><strong>El músculo lleno rinde y crece.</strong> Con superávit y carbos altos, entrenas más fuerte y le das al cuerpo material para construir. Este es el día "constructor".</li>
+        <li><strong>Aquí va tu protocolo especial:</strong> pasta + arroz revuelto + 1 lata de atún, pre y post entreno. Máxima carga de glucógeno para mover cargas y reponer después.</li>
+      </ul>
+    </div>
+    <div class="macro-bars">
+      <div class="mbar"><div class="mbar-top"><span class="ml">Proteína</span><span class="mv">165 g</span></div><div class="mbar-track"><div class="mbar-f p" style="width:100%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Carbohidratos</span><span class="mv">365 g</span></div><div class="mbar-track"><div class="mbar-f c" style="width:100%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Grasas</span><span class="mv">80 g</span></div><div class="mbar-track"><div class="mbar-f g" style="width:62%"></div></div></div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">1</div>
+      <div class="meal-body">
+        <div class="meal-t">Desayuno</div>
+        <div class="meal-time">Post cardio si aplica · abre ventana 12/12</div>
+        <ul>
+          <li>Avena en hojuelas, 80 g, con yogur griego natural 150 g <span class="why">(carbo de bajo IG + proteína)</span></li>
+          <li>1 banano en rodajas + canela + 15 g semillas de girasol</li>
+          <li>3 huevos enteros revueltos aparte</li>
+          <li>🍵 Té verde o matcha sin azúcar</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 42g</span><span class="mm-c">C 78g</span><span class="mm-g">G 24g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">2</div>
+      <div class="meal-body">
+        <div class="meal-t">Almuerzo · pre-entreno</div>
+        <div class="meal-time">60-90 min antes de pierna</div>
+        <ul>
+          <li><strong>Pasta + arroz revuelto</strong>, 1 taza de cada uno cocido <span class="why">(la bomba de glucógeno del día)</span></li>
+          <li>1 lata de atún en agua escurrida</li>
+          <li>Verduras salteadas + 1 cucharadita de aceite de oliva</li>
+          <li>🍵 Té verde de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 45g</span><span class="mm-c">C 110g</span><span class="mm-g">G 14g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">3</div>
+      <div class="meal-body">
+        <div class="meal-t">Media tarde · post-entreno</div>
+        <div class="meal-time">Dentro de 60 min de terminar</div>
+        <ul>
+          <li><strong>Pasta + arroz revuelto</strong>, 1 taza de cada uno <span class="why">(reponer el glucógeno gastado en la sesión)</span></li>
+          <li>1 lata de atún o 150 g de pollo</li>
+          <li>Ensalada verde grande</li>
+          <li>🍵 Té matcha de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 48g</span><span class="mm-c">C 105g</span><span class="mm-g">G 12g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">4</div>
+      <div class="meal-body">
+        <div class="meal-t">Comida ligera nocturna</div>
+        <div class="meal-time">Cierra ventana antes de 8pm</div>
+        <ul>
+          <li>Tilapia o pollo a la plancha, 160 g</li>
+          <li>Ensalada verde + ½ aguacate</li>
+          <li>Gelatina baja en calorías con fresas <span class="why">(volumen y dulce sin culpa)</span></li>
+          <li>🍵 Té verde</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 40g</span><span class="mm-c">C 18g</span><span class="mm-g">G 16g</span></div>
+      </div>
+    </div>
+
+    <div class="cook-note"><span class="ct">La lata de atún</span>El atún suma proteína magra sin apenas grasa ni carbos, perfecto para acompañar la carga de pasta y arroz. En agua, no en aceite. Si te cansa el sabor, alterna con pollo desmechado en la comida post-entreno.</div>
+  </div>
+
+  <!-- DÍA 2 NUTRICIÓN -->
+  <div class="sub-pane" id="nd2">
+    <div class="kcal-banner">
+      <div><div class="big">2.150</div><div class="lbl">kcal · Día 2 · Déficit 🔴</div></div>
+      <div class="r"><div class="big">−450</div><div class="lbl">déficit</div></div>
+    </div>
+    <div class="why-bullet">
+      <div class="wt">Por qué hoy entrenas con poco</div>
+      <ul>
+        <li><strong>Contraste directo con el Día 1.</strong> Ayer entrenaste lleno; hoy entrenas la misma pierna en déficit. Vas a sentir en el cuerpo la diferencia — esa es la lección de flexibilidad metabólica.</li>
+        <li><strong>Fuerza al cuerpo a usar grasa.</strong> Con menos carbos disponibles, tu cuerpo tira más de las reservas de grasa para funcionar. Aquí se seca.</li>
+        <li><strong>El batido mágico es tu aliado.</strong> Con salvado de trigo y sus componentes, te da soporte y saciedad para sostener un buen entrenamiento a pesar del déficit.</li>
+      </ul>
+    </div>
+    <div class="macro-bars">
+      <div class="mbar"><div class="mbar-top"><span class="ml">Proteína</span><span class="mv">180 g</span></div><div class="mbar-track"><div class="mbar-f p" style="width:100%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Carbohidratos</span><span class="mv">180 g</span></div><div class="mbar-track"><div class="mbar-f c" style="width:49%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Grasas</span><span class="mv">78 g</span></div><div class="mbar-track"><div class="mbar-f g" style="width:60%"></div></div></div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">1</div>
+      <div class="meal-body">
+        <div class="meal-t">Desayuno</div>
+        <div class="meal-time">Abre ventana 12/12</div>
+        <ul>
+          <li>3 huevos enteros + 2 claras revueltos con espinaca</li>
+          <li>Avena, 40 g, con kéfir 150 g <span class="why">(porción moderada, bajo IG)</span></li>
+          <li>🍵 Té verde o matcha sin azúcar</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 38g</span><span class="mm-c">C 35g</span><span class="mm-g">G 20g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">2</div>
+      <div class="meal-body">
+        <div class="meal-t">Almuerzo · pre-entreno</div>
+        <div class="meal-time">60-90 min antes de pierna</div>
+        <ul>
+          <li>Pechuga de pollo, 200 g a la plancha</li>
+          <li>Papa criolla, porción media (150 g), preferible fría <span class="why">(almidón resistente: alimenta tu flora y controla glucosa)</span></li>
+          <li>Lentejas, ½ taza <span class="why">(proteína vegetal + fibra saciante)</span></li>
+          <li>Verduras verdes · 🍵 Té verde de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 55g</span><span class="mm-c">C 60g</span><span class="mm-g">G 12g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">3</div>
+      <div class="meal-body">
+        <div class="meal-t">Media tarde · post-entreno</div>
+        <div class="meal-time">Dentro de 60 min de terminar</div>
+        <ul>
+          <li><strong>🥤 Batido mágico</strong>: salvado de trigo + los componentes del protocolo <span class="why">(soporte de recuperación en déficit)</span></li>
+          <li>Tilapia, 180 g a la plancha</li>
+          <li>Arroz blanco, ½ taza <span class="why">(reponer algo de glucógeno post-esfuerzo)</span></li>
+          <li>🍵 Té matcha de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 50g</span><span class="mm-c">C 55g</span><span class="mm-g">G 14g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">4</div>
+      <div class="meal-body">
+        <div class="meal-t">Comida ligera nocturna</div>
+        <div class="meal-time">Cierra ventana antes de 8pm</div>
+        <ul>
+          <li>Pollo o claras, 150 g</li>
+          <li>Ensalada verde grande con pepino y tomate</li>
+          <li>Gelatina baja en calorías con fresas</li>
+          <li>🍵 Té verde</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 37g</span><span class="mm-c">C 12g</span><span class="mm-g">G 8g</span></div>
+      </div>
+    </div>
+
+    <div class="cook-note"><span class="ct">El batido mágico</span>Su salvado de trigo aporta fibra que aumenta la saciedad y ralentiza la digestión, ayudándote a sostener energía durante el déficit. Tómalo post-entreno para apoyar la recuperación cuando el combustible está bajo.</div>
+  </div>
+
+  <!-- DÍA 3 NUTRICIÓN -->
+  <div class="sub-pane" id="nd3">
+    <div class="kcal-banner">
+      <div><div class="big">2.300</div><div class="lbl">kcal · Día 3 · Moderado 🟡</div></div>
+      <div class="r"><div class="big">−300</div><div class="lbl">déficit suave</div></div>
+    </div>
+    <div class="why-bullet">
+      <div class="wt">Por qué este es el día equilibrado</div>
+      <ul>
+        <li><strong>El tren superior gasta menos glucógeno que la pierna.</strong> Por eso el déficit es moderado y sostenible: tienes energía para empujar bien sin exigencia extrema.</li>
+        <li><strong>Carbos de bajo IG bien distribuidos.</strong> Papa y arroz alrededor del entreno, proteína en cada comida. El día más "cómodo" de la semana.</li>
+        <li><strong>Punto de equilibrio del ciclado.</strong> Ni recarga ni descarga: mantenimiento a la baja que sostiene el promedio semanal en déficit.</li>
+      </ul>
+    </div>
+    <div class="macro-bars">
+      <div class="mbar"><div class="mbar-top"><span class="ml">Proteína</span><span class="mv">170 g</span></div><div class="mbar-track"><div class="mbar-f p" style="width:100%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Carbohidratos</span><span class="mv">220 g</span></div><div class="mbar-track"><div class="mbar-f c" style="width:60%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Grasas</span><span class="mv">82 g</span></div><div class="mbar-track"><div class="mbar-f g" style="width:63%"></div></div></div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">1</div>
+      <div class="meal-body">
+        <div class="meal-t">Desayuno</div>
+        <div class="meal-time">Abre ventana 12/12</div>
+        <ul>
+          <li>Avena, 60 g, con yogur griego 150 g + fresas + canela</li>
+          <li>2 huevos enteros + 2 claras</li>
+          <li>10 g de maní natural</li>
+          <li>🍵 Té verde o matcha sin azúcar</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 40g</span><span class="mm-c">C 52g</span><span class="mm-g">G 20g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">2</div>
+      <div class="meal-body">
+        <div class="meal-t">Almuerzo · pre-entreno</div>
+        <div class="meal-time">60-90 min antes de entrenar</div>
+        <ul>
+          <li>Pechuga de pollo, 190 g</li>
+          <li>Papa criolla, porción media (150 g), fría si es posible</li>
+          <li>Garbanzos, ½ taza <span class="why">(proteína vegetal + carbo de bajo IG)</span></li>
+          <li>Verduras verdes · 🍵 Té verde de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 52g</span><span class="mm-c">C 62g</span><span class="mm-g">G 14g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">3</div>
+      <div class="meal-body">
+        <div class="meal-t">Media tarde · post-entreno</div>
+        <div class="meal-time">Dentro de 60 min de terminar</div>
+        <ul>
+          <li>Tilapia o pollo, 180 g</li>
+          <li>Arroz blanco, ¾ taza</li>
+          <li>Ensalada verde grande</li>
+          <li>🍵 Té matcha de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 44g</span><span class="mm-c">C 48g</span><span class="mm-g">G 12g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">4</div>
+      <div class="meal-body">
+        <div class="meal-t">Comida ligera nocturna</div>
+        <div class="meal-time">Cierra ventana antes de 8pm</div>
+        <ul>
+          <li>Pollo o tilapia, 150 g</li>
+          <li>Ensalada verde + ½ aguacate</li>
+          <li>Gelatina baja en calorías con fruta</li>
+          <li>🍵 Té verde</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 38g</span><span class="mm-c">C 15g</span><span class="mm-g">G 16g</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÍA 4 NUTRICIÓN -->
+  <div class="sub-pane" id="nd4">
+    <div class="kcal-banner">
+      <div><div class="big">2.050</div><div class="lbl">kcal · Día 4 · Descarga ⚫</div></div>
+      <div class="r"><div class="big">−550</div><div class="lbl">sin carbos</div></div>
+    </div>
+    <div class="why-bullet">
+      <div class="wt">Por qué hoy no comes carbohidratos</div>
+      <ul>
+        <li><strong>Es el día que más te enseña.</strong> Sin carbos, el cuerpo se ve obligado a quemar grasa como combustible principal. Entrenas "cuesta arriba" y esa dificultad es el estímulo.</li>
+        <li><strong>Vacía el glucógeno.</strong> Agotar las reservas ahora prepara al cuerpo para absorber mejor los carbos del Día 5 y del siguiente Día 1 — el músculo queda "hambriento" de glucógeno.</li>
+        <li><strong>Proteína alta protege el músculo.</strong> Subimos la proteína a 190 g para que, aun sin carbos, el cuerpo tenga material y no toque el músculo. Fresas y gelatina dan volumen y algo de dulce.</li>
+      </ul>
+    </div>
+    <div class="macro-bars">
+      <div class="mbar"><div class="mbar-top"><span class="ml">Proteína</span><span class="mv">190 g</span></div><div class="mbar-track"><div class="mbar-f p" style="width:100%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Carbohidratos</span><span class="mv">50 g</span></div><div class="mbar-track"><div class="mbar-f c" style="width:14%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Grasas</span><span class="mv">120 g</span></div><div class="mbar-track"><div class="mbar-f g" style="width:92%"></div></div></div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">1</div>
+      <div class="meal-body">
+        <div class="meal-t">Desayuno</div>
+        <div class="meal-time">Abre ventana 12/12</div>
+        <ul>
+          <li>4 huevos enteros revueltos con queso <span class="why">(proteína + grasa, cero carbo)</span></li>
+          <li>½ aguacate</li>
+          <li>🍵 Té verde o matcha sin azúcar</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 34g</span><span class="mm-c">C 6g</span><span class="mm-g">G 34g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">2</div>
+      <div class="meal-body">
+        <div class="meal-t">Almuerzo · pre-entreno</div>
+        <div class="meal-time">60-90 min antes de entrenar</div>
+        <ul>
+          <li>Pechuga de pollo, 220 g, o carne magra</li>
+          <li>Ensalada verde grande con aceite de oliva y aguacate</li>
+          <li>Máximo 2 galletas de arroz <span class="why">(único carbo permitido hoy, si lo necesitas antes de entrenar)</span></li>
+          <li>🍵 Té verde de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 60g</span><span class="mm-c">C 16g</span><span class="mm-g">G 30g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">3</div>
+      <div class="meal-body">
+        <div class="meal-t">Media tarde · post-entreno</div>
+        <div class="meal-time">Dentro de 60 min de terminar</div>
+        <ul>
+          <li>Tilapia o pollo, 200 g</li>
+          <li>Ensalada grande + huevo cocido picado</li>
+          <li>Fresas, 1 taza <span class="why">(fruta baja en azúcar, llena y aporta antioxidantes)</span></li>
+          <li>🍵 Té matcha de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 52g</span><span class="mm-c">C 14g</span><span class="mm-g">G 20g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">4</div>
+      <div class="meal-body">
+        <div class="meal-t">Comida ligera nocturna</div>
+        <div class="meal-time">Cierra ventana antes de 8pm</div>
+        <ul>
+          <li>Claras de huevo, 4, o pollo 130 g</li>
+          <li>Ensalada verde</li>
+          <li>Gelatina baja en calorías con fresas <span class="why">(volumen para dormir sin hambre)</span></li>
+          <li>🍵 Té verde</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 44g</span><span class="mm-c">C 10g</span><span class="mm-g">G 12g</span></div>
+      </div>
+    </div>
+
+    <div class="cook-note"><span class="ct">El día difícil es el día que más paga</span>Vas a entrenar con menos energía y eso es normal. No es debilidad: es tu cuerpo aprendiendo a quemar grasa. Al día siguiente, con los carbos de vuelta, te sentirás lleno y fuerte. La gelatina y las fresas son tus herramientas para llenar el estómago sin romper la descarga.</div>
+  </div>
+
+  <!-- DÍA 5 NUTRICIÓN -->
+  <div class="sub-pane" id="nd5">
+    <div class="kcal-banner">
+      <div><div class="big">2.450</div><div class="lbl">kcal · Día 5 · Cardio 🟡</div></div>
+      <div class="r"><div class="big">−150</div><div class="lbl">déficit pequeño</div></div>
+    </div>
+    <div class="why-bullet">
+      <div class="wt">Por qué hoy comes voluminoso y ligero</div>
+      <ul>
+        <li><strong>Déficit pequeño, cardio largo.</strong> Vas a sudar 60-90 min. Un déficit suave te deja energía para el cardio mientras sigues secando.</li>
+        <li><strong>Comida de baja densidad = saciedad.</strong> Ahuyama, verduras voluminosas, ensaladas grandes: llenan el estómago con pocas calorías. Terminas satisfecho sin exceso.</li>
+        <li><strong>Recarga tras la descarga.</strong> Después del Día 4 sin carbos, hoy el músculo absorbe bien los carbos de bajo IG que reintroducimos — van directo a rellenar glucógeno, no a grasa.</li>
+      </ul>
+    </div>
+    <div class="macro-bars">
+      <div class="mbar"><div class="mbar-top"><span class="ml">Proteína</span><span class="mv">165 g</span></div><div class="mbar-track"><div class="mbar-f p" style="width:100%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Carbohidratos</span><span class="mv">265 g</span></div><div class="mbar-track"><div class="mbar-f c" style="width:72%"></div></div></div>
+      <div class="mbar"><div class="mbar-top"><span class="ml">Grasas</span><span class="mv">82 g</span></div><div class="mbar-track"><div class="mbar-f g" style="width:63%"></div></div></div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">1</div>
+      <div class="meal-body">
+        <div class="meal-t">Desayuno</div>
+        <div class="meal-time">Post cardio en ayuno · abre ventana</div>
+        <ul>
+          <li>Avena, 60 g, con kéfir 150 g + fresas + semillas de girasol</li>
+          <li>3 huevos enteros</li>
+          <li>🍵 Té verde o matcha sin azúcar</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 40g</span><span class="mm-c">C 55g</span><span class="mm-g">G 20g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">2</div>
+      <div class="meal-body">
+        <div class="meal-t">Almuerzo</div>
+        <div class="meal-time">Mediodía</div>
+        <ul>
+          <li>Pechuga de pollo, 190 g</li>
+          <li>Ahuyama al horno, porción generosa <span class="why">(muy voluminosa, saciante, pocas calorías)</span></li>
+          <li>Fríjol, ½ taza <span class="why">(tu legumbre 1×/semana)</span></li>
+          <li>Ensalada verde grande · 🍵 Té verde de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 50g</span><span class="mm-c">C 58g</span><span class="mm-g">G 12g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">3</div>
+      <div class="meal-body">
+        <div class="meal-t">Media tarde</div>
+        <div class="meal-time">Post cardio del día</div>
+        <ul>
+          <li>Tilapia, 180 g</li>
+          <li>Papa criolla, 150 g, o arroz ¾ taza</li>
+          <li>Verduras verdes abundantes</li>
+          <li>🍵 Té matcha de sobremesa</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 42g</span><span class="mm-c">C 45g</span><span class="mm-g">G 12g</span></div>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-n">4</div>
+      <div class="meal-body">
+        <div class="meal-t">Comida ligera nocturna</div>
+        <div class="meal-time">Cierra ventana antes de 8pm</div>
+        <ul>
+          <li>Pollo o claras, 150 g</li>
+          <li>Crema de ahuyama o ensalada grande <span class="why">(volumen y saciedad)</span></li>
+          <li>Gelatina baja en calorías con fruta</li>
+          <li>🍵 Té verde</li>
+        </ul>
+        <div class="meal-macros"><span class="mm">P 38g</span><span class="mm-c">C 22g</span><span class="mm-g">G 10g</span></div>
+      </div>
+    </div>
+
+    <div class="cook-note"><span class="ct">Por qué la ahuyama es tu aliada hoy</span>Tiene muchísimo volumen y agua con muy pocas calorías, así que llena el estómago mientras haces el cardio más largo de la semana. Te mantiene saciado sin frenar la quema.</div>
+  </div>
+
+  <!-- CONSTANTES NUTRICIÓN -->
+  <div class="sub-pane" id="ndG">
+    <div class="day-hdr"><span class="dt">Constantes del mes</span><span class="dl">Lo que va todos los días</span></div>
+    <p class="lead">Más allá del ciclado, hay elementos que acompañan cada día del mes. Son la capa que potencia todo lo demás.</p>
+
+    <div class="ex-block">
+      <div class="ex-name">🍵 Té verde / matcha · en cada comida</div>
+      <div class="ex-cue">Un té verde o matcha de sobremesa después de cada una de tus 4 comidas. Vive este mes como si estuvieras en Japón. El té verde aporta catequinas (EGCG) que apoyan la oxidación de grasa y la cafeína natural suave sostiene la energía sin el bajón del café. Sin azúcar, siempre.</div>
+      <div class="ex-chips"><span class="chip">Termogénico</span><span class="chip">4× al día</span><span class="chip-i">Antioxidante</span></div>
+    </div>
+
+    <div class="ex-block">
+      <div class="ex-name">🍮 Gelatina baja en calorías · mínimo 4 de 7 días</div>
+      <div class="ex-cue">Tu herramienta de volumen y saciedad. Mínimo 4 días a la semana, siempre en la comida nocturna y en los días de descarga/déficit. Llena el estómago, da sensación de dulce y aporta colágeno, todo con casi cero calorías. Es lo que hace llevadero el déficit.</div>
+      <div class="ex-chips"><span class="chip">Saciedad</span><span class="chip">Casi 0 kcal</span><span class="chip-p">Colágeno</span></div>
+      <div class="callout"><span class="ct">📄 Receta en camino</span>Se te enviará una <strong>receta en PDF</strong> para preparar la gelatina y acompañarla con arequipe fitness (versión baja en calorías), para que tengas un postre que suma al plan en vez de romperlo.</div>
+    </div>
+
+    <div class="ex-block">
+      <div class="ex-name">🌰 Frutos secos y semillas · grasa buena económica</div>
+      <div class="ex-cue">Semillas de girasol y maní como fuente de grasa saludable y saciedad, sin gastar de más. Un puñado pequeño (10-15 g) como topping de la avena o entre comidas. Aportan vitamina E, magnesio y grasa que ayuda a la testosterona.</div>
+      <div class="ex-chips"><span class="chip">Girasol</span><span class="chip">Maní</span><span class="chip-i">Económico</span></div>
+    </div>
+
+    <div class="ex-block">
+      <div class="ex-name">🫘 Legumbres · lenteja, garbanzo y fríjol</div>
+      <div class="ex-cue">Lenteja y garbanzo aparecen varias veces por semana como carbo de bajo IG + proteína vegetal + fibra. El fríjol, 1 vez a la semana (día 5). Las legumbres alimentan tu flora intestinal y mantienen la glucosa estable — pilares del bajo índice glucémico de este mes.</div>
+      <div class="ex-chips"><span class="chip">Bajo IG</span><span class="chip">Proteína + fibra</span></div>
+    </div>
+
+    <div class="ex-block">
+      <div class="ex-name">💧 Agua de los Dioses + hidratación</div>
+      <div class="ex-cue">Mantén tus 3 L de agua al día. El Agua de los Dioses cubre tus electrolitos (sodio, potasio, magnesio), clave para el cardio largo del Día 5 y las sesiones en déficit. Empieza cada mañana con agua antes del cardio en ayuno.</div>
+      <div class="ex-chips"><span class="chip">3 L/día</span><span class="chip-i">Electrolitos cubiertos</span></div>
+    </div>
+
+    <div class="ex-block">
+      <div class="ex-name">🍵 Infusión canela-jengibre · opcional continuación</div>
+      <div class="ex-cue">Si te funcionó el mes pasado, puedes mantener la infusión de canela y jengibre. Sigue apoyando la estabilidad de la glucosa y suma líquido al día. Es opcional este mes — el té verde toma el rol protagónico.</div>
+      <div class="ex-chips"><span class="chip">Glucosa estable</span><span class="chip-p">Opcional</span></div>
+    </div>
+
+    <div class="callout warn"><span class="ct">Fuera del plato estas 4 semanas</span>Ultraprocesados, fritos, azúcar, harinas blancas y alcohol. Con la boda a la vuelta de la esquina, cada día cuenta. Las 2 comidas libres son tu válvula de escape — todo lo demás, disciplina total.</div>
+  </div>
+</section>
+
+<!-- ===================== CARDIO AYUNO ===================== -->
+<section class="tab-pane" id="cardio">
+  <div class="hero">
+    <h1>Cardio en <span class="name">ayuno</span></h1>
+    <p class="sub">La quema que trabaja mientras el mundo desayuna</p>
+  </div>
+
+  <div class="card card-acc">
+    <span class="section-lbl">Por qué en ayuno</span>
+    <p class="lead">Al despertar, tus reservas de glucógeno están bajas tras la noche de ayuno. Si haces cardio en ese momento, sin comer, el cuerpo recurre directamente a la <strong>grasa almacenada</strong> como combustible principal. Es la ventana más eficiente del día para secar. Este mes subimos la exigencia semana a semana — tu cuerpo ya tiene el motor listo del Mes 01.</p>
+    <div class="callout info"><span class="ct">Antes de salir</span>Un vaso de agua (con Agua de los Dioses para electrolitos). Nada de comida. Al terminar, tu primera comida del día abre la ventana de alimentación. Intensidad: Zona 2 — puedes hablar pero con algo de esfuerzo. Caminar inclinado, escalador, trote suave o combinación.</p></div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">La progresión de 4 semanas</span>
+    <p class="lead">La clave es la progresión: empezamos con 2 días y terminamos con 4. Cada semana el cuerpo se adapta y le pedimos un poco más. Este cardio es aparte del cardio que haces dentro de la sesión del Día 5.</p>
+
+    <div class="week-prog">
+      <div class="wk-row">
+        <div class="wk-num">SEM 1</div>
+        <div class="wk-detail">2 días a la semana<small>Mínimo 45 min por sesión · arranque suave</small></div>
+        <span class="wk-tag">2 × 45'</span>
+      </div>
+      <div class="wk-row">
+        <div class="wk-num">SEM 2</div>
+        <div class="wk-detail">2 días a la semana<small>Mínimo 60 min por sesión · subimos duración</small></div>
+        <span class="wk-tag">2 × 60'</span>
+      </div>
+      <div class="wk-row">
+        <div class="wk-num">SEM 3</div>
+        <div class="wk-detail">3 días a la semana<small>Mínimo 45 min por sesión · subimos frecuencia</small></div>
+        <span class="wk-tag">3 × 45'</span>
+      </div>
+      <div class="wk-row">
+        <div class="wk-num">SEM 4</div>
+        <div class="wk-detail">4 días a la semana<small>Mínimo 45 min por sesión · semana pico pre-boda</small></div>
+        <span class="wk-tag">4 × 45'</span>
+      </div>
+    </div>
+
+    <div class="callout warn"><span class="ct">La semana 4 es la definitiva</span>Justo antes de la boda subimos a 4 sesiones. Combinado con la peak week (ver pestaña 🔥), esta es la semana en que tu cuerpo suelta los últimos gramos de grasa y agua para que llegues definido al altar.</div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">Cómo se suma todo tu cardio</span>
+    <div class="grid2">
+      <div class="ex-block">
+        <div class="ex-name">🌅 Cardio en ayuno (esta pestaña)</div>
+        <div class="ex-cue">En la mañana, sin comer, según la progresión semanal. Objetivo: quemar grasa directamente. 2 a 4 días según la semana.</div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-name">🏋️ Cardio del Día 5 (en la sesión)</div>
+        <div class="ex-cue">60-90 min al terminar los estabilizadores. Es parte del entrenamiento, no del ayuno. El bloque de sudor más grande de la semana.</div>
+      </div>
+    </div>
+    <div class="callout"><span class="ct">Además: caminar todos los días</span>Fuera del cardio estructurado, apunta a 8.000-10.000 pasos diarios. Caminar es la herramienta más subestimada para secar grasa sin tocar músculo ni generar fatiga. Sube escaleras, camina al trabajo, muévete.</div>
+  </div>
+</section>
+
+<!-- ===================== PEAK WEEK ===================== -->
+<section class="tab-pane" id="peak">
+  <div class="hero">
+    <h1>La <span class="name">semana pico</span></h1>
+    <p class="sub">7 días · El secreto que usan los culturistas para el día exacto</p>
+  </div>
+
+  <div class="peak-hero">
+    <h2>Vas a llegar en tu mejor versión</h2>
+    <p class="pk-sub">La última semana no se improvisa. Se diseña. Igual que un fisicoculturista afina cada detalle para el día de la tarima, tú vas a afinar cada detalle para el día de tu boda. Esta semana es la diferencia entre "te ves bien" y "no puedo creer cómo te ves".</p>
+  </div>
+
+  <div class="card card-acc">
+    <span class="section-lbl">¿Qué es una peak week?</span>
+    <p class="lead">La <em>peak week</em> (semana pico) es la estrategia con la que los culturistas manipulan agua, sodio y carbohidratos en los últimos 7 días para verse en su punto máximo el día exacto de la competencia. El músculo se ve más lleno, la piel más fina, las líneas más marcadas. No es magia: es fisiología aplicada con precisión.</p>
+    <p class="lead">Tu "competencia" es el día más fotografiado de tu vida. Vas a caminar hacia el altar, bailar, abrazar, salir en cada foto. Esta semana asegura que ese día tu cuerpo muestre todo el trabajo de estos dos meses.</p>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">La ciencia detrás · por qué funciona</span>
+    <div class="why-bullet">
+      <div class="wt">Los 3 mecanismos que afinamos</div>
+      <ul>
+        <li><strong>Supercompensación de glucógeno.</strong> Tras días de carbos bajos (la descarga que ya practicas en el ciclado), el músculo queda "hambriento". Al recargar carbos los días previos, absorbe glucógeno como esponja y se ve lleno y redondo, no plano.</li>
+        <li><strong>Manejo del agua y el sodio.</strong> El cuerpo retiene agua donde hay sodio. Controlando el sodio y manteniendo alta el agua, logramos que la piel se vea fina y no hinchada — se marca cada línea del músculo.</li>
+        <li><strong>Vaciar y llenar en el momento justo.</strong> La combinación de descarga → recarga cronometrada hace que el pico de "lleno y definido" caiga exactamente el día de la boda, no antes ni después.</li>
+      </ul>
+    </div>
+    <div class="callout info"><span class="ct">Tu ventaja</span>Ya llevas dos meses de trabajo y un mes practicando el ciclado de carbohidratos. Tu cuerpo ya sabe vaciar y llenar glucógeno — la peak week es simplemente el uso más preciso de algo que ya dominas.</div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">El plan día a día · semana de la boda</span>
+    <p class="lead">Asumiendo boda el sábado. Cada día tiene un propósito. Se ajustará según la hora exacta de la ceremonia.</p>
+
+    <div class="peak-day">
+      <div class="pd-day">Lunes · Descarga profunda</div>
+      <div class="pd-focus">Vaciar glucógeno</div>
+      <div style="font-size:13px;color:var(--dim);">Carbos muy bajos (como tu Día 4). Proteína alta, verduras, grasas buenas. Entreno de tren superior con volumen para vaciar el glucógeno. El músculo empieza a "abrir la puerta" para recibir carbos después.</div>
+    </div>
+    <div class="peak-day">
+      <div class="pd-day">Martes · Descarga + cardio</div>
+      <div class="pd-focus">Seguir vaciando · quemar</div>
+      <div style="font-size:13px;color:var(--dim);">Carbos bajos otra vez. Cardio en ayuno 45-60 min. Hidratación muy alta (4 L de agua). Aquí el cuerpo está en su punto más "seco" y listo para recargar.</div>
+    </div>
+    <div class="peak-day">
+      <div class="pd-day">Miércoles · Inicio de recarga</div>
+      <div class="pd-focus">Empezar a llenar</div>
+      <div style="font-size:13px;color:var(--dim);">Subimos carbos de bajo IG (papa, arroz, avena). El músculo vacío los absorbe y empieza a llenarse. Entreno ligero de bombeo. Mantenemos agua alta, bajamos sodio.</div>
+    </div>
+    <div class="peak-day">
+      <div class="pd-day">Jueves · Recarga completa</div>
+      <div class="pd-focus">Llenar al máximo</div>
+      <div style="font-size:13px;color:var(--dim);">Carbos altos (como tu Día 1). El músculo se ve lleno y redondo. Sin entreno pesado — descanso o caminata suave. Empezamos a reducir el agua ligeramente.</div>
+    </div>
+    <div class="peak-day">
+      <div class="pd-day">Viernes · Afinado final</div>
+      <div class="pd-focus">Punto exacto</div>
+      <div style="font-size:13px;color:var(--dim);">Carbos moderados-altos, sodio controlado, agua justa. El cuerpo termina de definirse. Descanso total. Duerme bien: mañana es el día. Nada nuevo, nada de experimentos.</div>
+    </div>
+    <div class="peak-day" style="border-left-color:var(--accent);background:linear-gradient(135deg,rgba(126,217,87,.1),transparent);">
+      <div class="pd-day" style="color:var(--accent);">Sábado · 💍 El día</div>
+      <div class="pd-focus">Tu peak</div>
+      <div style="font-size:13px;color:var(--dim);">Amaneces en tu mejor punto: lleno, definido, con energía. Un desayuno con algo de carbo para mantener el músculo lleno. Y a disfrutar — hoy el cuerpo ya hizo su trabajo. La boda es tu comida libre número 3, tu recompensa merecida.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">Lo que esta semana significa</span>
+    <p class="lead">Dos meses de disciplina. Café eliminado, ciclado dominado, cardio sostenido, cada comida medida. Todo converge en estos 7 días. Cuando te veas en el espejo el sábado en la mañana, vas a ver al hombre que construiste — no por lo que fuiste, sino por lo que decidiste ser.</p>
+    <div class="quote">
+      "El altar es tu tarima. Las fotos son para siempre. Esta semana nos aseguramos de que el cuerpo que muestres sea el mejor que has tenido en tu vida."
+      <small>— Filosofía FitMagra</small>
+    </div>
+    <div class="callout"><span class="ct">Se ajusta contigo</span>La peak week se calibra según tu hora de ceremonia, cómo responde tu cuerpo y las fotos de avance de la semana. Es la parte más artesanal del plan: aquí cada gramo de agua y cada gramo de carbo se decide con precisión para tu caso exacto.</div>
+  </div>
+
+  <a class="wa-btn" href="https://wa.me/573165754416?text=Hola%20Mauro%2C%20quiero%20afinar%20mi%20peak%20week%20para%20la%20boda%20%F0%9F%94%A5" target="_blank">📲 Coordinar mi peak week</a>
+</section>
+
+<!-- ===================== SUPLEMENTOS ===================== -->
+<section class="tab-pane" id="suplementos">
+  <div class="hero">
+    <h1>Tu hoja de ruta de <span class="name">suplementos</span></h1>
+    <p class="sub">Lo natural ya funcionó · Esto dispara los resultados</p>
+  </div>
+
+  <div class="card card-acc">
+    <span class="section-lbl">El planteamiento</span>
+    <p class="lead">En el Mes 01 no suplementaste nada, y aun así los resultados fueron enormes: bajaste 2,1 kg, ganaste fuerza y energía. Eso prueba algo importante — <strong>tu base es sólida sin ayuda externa</strong>. Ahora imagina sumarle las herramientas correctas. No las necesitas para avanzar, pero cuando el presupuesto lo permita, cada una de estas <em>acelera</em> lo que ya estás logrando. Están ordenadas por retorno: la primera es la que más rinde por menos dinero. Compra de arriba hacia abajo, según puedas.</p>
+    <div class="callout info"><span class="ct">Regla de oro</span>Ningún suplemento reemplaza el plan. Son <strong>suplementos</strong>: suman a una base que ya funciona. Primero la comida, el entreno y el descanso. Lo demás es el turbo.</div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">El orden de compra · de mayor a menor retorno</span>
+
+    <div class="supp-card">
+      <span class="sp-rank">Prioridad 1</span>
+      <span class="supp-prio prio-1">Cómpralo primero · barato</span>
+      <div class="sp-name">Creatina monohidrato</div>
+      <div class="sp-dose">5 g al día · cualquier momento · todos los días</div>
+      <div class="sp-why">El suplemento más estudiado del mundo y de los más baratos. Aumenta la fuerza, el volumen muscular y ayuda a que el músculo retenga agua intracelular (se ve más lleno). Con el ciclado que haces, la creatina potencia especialmente los días de recarga. Es la mejor relación resultado-precio que existe. Empieza por aquí.</div>
+    </div>
+
+    <div class="supp-card">
+      <span class="sp-rank">Prioridad 2</span>
+      <span class="supp-prio prio-1">Alto impacto</span>
+      <div class="sp-name">Proteína whey</div>
+      <div class="sp-dose">1 scoop (25 g) post-entreno · o para completar el día</div>
+      <div class="sp-why">Llegar a 150-190 g de proteína al día con comida es posible, pero un scoop de whey lo hace fácil y económico. Ideal post-entreno, cuando el músculo pide aminoácidos rápido. Te asegura cerrar el objetivo de proteína sin cocinar más. En días de descarga, ayuda a proteger el músculo.</div>
+    </div>
+
+    <div class="supp-card">
+      <span class="sp-rank">Prioridad 3</span>
+      <span class="supp-prio prio-2">Recuperación + hormonal</span>
+      <div class="sp-name">Ashwagandha KSM-66</div>
+      <div class="sp-dose">300-600 mg al día · idealmente en la noche</div>
+      <div class="sp-why">Adaptógeno con evidencia sólida para reducir el cortisol (la hormona del estrés) y apoyar la testosterona y la recuperación. Con la boda encima y el estrés que trae, la ashwagandha te ayuda a recuperar mejor y a mantener el eje hormonal en buen punto. Ya venías mejorando la libido sin nada — esto lo refuerza.</div>
+    </div>
+
+    <div class="supp-card">
+      <span class="sp-rank">Prioridad 4</span>
+      <span class="supp-prio prio-3">Antiinflamatorio</span>
+      <div class="sp-name">Omega-3 (aceite de pescado)</div>
+      <div class="sp-dose">2-3 g de EPA+DHA al día · con comida</div>
+      <div class="sp-why">Reduce la inflamación de los entrenamientos, mejora la recuperación articular y apoya la salud cardiovascular y hormonal. En un mes de alto volumen y déficit, mantiene las articulaciones y el cuerpo funcionando sin molestias. Un básico de salud que además mejora rendimiento.</div>
+    </div>
+
+    <div class="supp-card">
+      <span class="sp-rank">Prioridad 5</span>
+      <span class="supp-prio prio-3">Cofactores</span>
+      <div class="sp-name">Multivitamínico + Vitamina D / Zinc / Magnesio</div>
+      <div class="sp-dose">Según envase · con comida principal</div>
+      <div class="sp-why">En déficit calórico es fácil quedar corto de micronutrientes. Un multivitamínico cubre los huecos. El zinc y la vitamina D son cofactores directos de la producción de testosterona; el magnesio mejora el sueño y la recuperación muscular. Son el seguro que asegura que nada limite tus resultados.</div>
+    </div>
+
+    <div class="callout"><span class="ct">Si solo pudieras comprar una cosa</span>Creatina. Barata, segura, con más evidencia que cualquier otra, y da resultados visibles en fuerza y volumen. Es la compra con mayor retorno de toda la lista.</div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">Lo que ya tienes cubierto</span>
+    <p class="lead">No todo hay que comprarlo. Estas piezas ya están en tu plan sin costo extra:</p>
+    <div class="grid2">
+      <div class="ex-block">
+        <div class="ex-name">💧 Electrolitos</div>
+        <div class="ex-cue">Ya los cubres con el Agua de los Dioses. No necesitas suplemento aparte de electrolitos.</div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-name">🍵 Termogénico natural</div>
+        <div class="ex-cue">El té verde/matcha de cada comida cumple el rol de un quemador natural. Sin gastar de más.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">El mensaje</span>
+    <div class="callout info"><span class="ct">Natural ya te llevó lejos · con esto vuelas</span>Cambiaste tu cuerpo en un mes sin un solo suplemento. Eso demuestra que tu disciplina es el motor. Cuando puedas invertir en estas herramientas — empezando por la creatina — vas a ver cómo cada indicador (fuerza, volumen, definición, recuperación) sube otro escalón. No es obligatorio para ganar. Es opcional para ganar <em>más rápido</em>.</div>
+  </div>
+</section>
+
+<!-- ===================== CERRAR MES ===================== -->
+<section class="tab-pane" id="cerrar">
+  <div class="hero">
+    <h1>Cerrar el <span class="name">Mes 02</span></h1>
+    <p class="sub">La recta final antes del gran día</p>
+  </div>
+
+  <div class="card card-acc">
+    <span class="section-lbl">Lo que viene</span>
+    <p class="lead">Este mes es especial: termina con tu boda. No hay "Mes 03" que planear todavía — hay un objetivo con fecha y nombre. Cada día de estas 4 semanas te acerca a caminar hacia el altar en tu mejor versión. Al cerrar el mes, registras tu peso y tus fotos para dejar constancia del antes y el después de esta transformación.</p>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">Checklist de cierre</span>
+    <div class="sess-row"><span class="sess-dot" onclick="this.classList.toggle('done')">✓</span><div class="d">Completé los 5 días de entreno cada semana<small>Ciclado de carbohidratos respetado</small></div></div>
+    <div class="sess-row"><span class="sess-dot" onclick="this.classList.toggle('done')">✓</span><div class="d">Seguí el cardio en ayuno según la progresión<small>2 → 2 → 3 → 4 días por semana</small></div></div>
+    <div class="sess-row"><span class="sess-dot" onclick="this.classList.toggle('done')">✓</span><div class="d">Respeté las 4 comidas y la ventana 12/12<small>Migración a ayuno intermitente en marcha</small></div></div>
+    <div class="sess-row"><span class="sess-dot" onclick="this.classList.toggle('done')">✓</span><div class="d">Usé la gelatina mínimo 4 días por semana<small>Herramienta de saciedad en déficit</small></div></div>
+    <div class="sess-row"><span class="sess-dot" onclick="this.classList.toggle('done')">✓</span><div class="d">Tomé té verde/matcha en cada comida<small>Capa termogénica diaria</small></div></div>
+    <div class="sess-row"><span class="sess-dot" onclick="this.classList.toggle('done')">✓</span><div class="d">Ejecuté la peak week la semana de la boda<small>Llegué definido al día exacto</small></div></div>
+    <div class="sess-row"><span class="sess-dot" onclick="this.classList.toggle('done')">✓</span><div class="d">Registré mi peso final y mis fotos<small>Evidencia de la transformación</small></div></div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">Tu inversión este mes</span>
+    <p class="lead">El Mes 02 mantiene la tarifa de la fase intensiva: <strong>$600.000 COP</strong>. Esto es lo que incluye, y por qué:</p>
+    <div class="why-bullet">
+      <div class="wt">Qué estás pagando</div>
+      <ul>
+        <li><strong>Un sistema de ciclado de nivel competitivo.</strong> No es una dieta genérica: son 5 dietas distintas coordinadas con 5 entrenamientos, cada una calculada en macros y calorías para tu peso y tu objetivo exacto.</li>
+        <li><strong>La peak week artesanal.</strong> La misma estrategia que usan los fisicoculturistas para el día de tarima, aplicada al día más importante de tu vida. Esto solo ya justifica la inversión — llegar en tu mejor punto al altar no tiene precio.</li>
+        <li><strong>Ajuste en tiempo real.</strong> El plan se calibra según cómo responde tu cuerpo, tus fotos de avance y la hora de tu ceremonia. Acompañamiento cercano en la fase que más lo exige.</li>
+        <li><strong>Resultados comprobados.</strong> El Mes 01 ya demostró que el método funciona en tu cuerpo. Este mes lo lleva al máximo nivel justo cuando más importa.</li>
+      </ul>
+    </div>
+    <div class="callout"><span class="ct">La perspectiva</span>Vas a invertir miles en el traje, el salón, la fiesta, las fotos. Este es el único gasto que asegura que <em>tú</em> — el protagonista de todas esas fotos — te veas y te sientas en tu mejor versión. Es la inversión que hace que todo lo demás luzca mejor.</div>
+  </div>
+
+  <div class="card">
+    <span class="section-lbl">Enviar mi avance</span>
+    <p class="lead">Al terminar el mes, envía tu peso en ayunas y tus fotos de cierre (frente, espalda, perfil). Son tu evidencia histórica y la base para lo que venga después de la boda.</p>
+    <a class="wa-btn" href="https://wa.me/573165754416?text=Hola%20Mauro%2C%20listo%20para%20cerrar%20mi%20Mes%2002%20%F0%9F%92%AA%20Mi%20peso%20de%20cierre%20es%3A" target="_blank">📲 Enviar mi peso y fotos a Mauro</a>
+  </div>
+
+  <div class="quote">
+    "En 4 semanas dices «sí». Cuando veas las fotos, no vas a ver el esfuerzo — vas a ver al hombre que decidiste ser. Ese es el regalo que te haces a ti mismo."
+    <small>— Mauricio Sánchez · FitMagra Systems</small>
+  </div>
+
+  <div class="foot">
+    <p>FitMagra Systems © 2026 · Plan personalizado</p>
+    <p><a href="https://fitmagra.vercel.app" target="_blank">fitmagra.vercel.app</a> · fitmagrasystems@gmail.com · +57 316-575-4416</p>
+    <p style="margin-top:8px;font-style:italic;">"Transforma tu mente, cambia tu destino."</p>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// THEME
+function toggleTheme(){
+  const h=document.documentElement;
+  const cur=h.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  h.setAttribute('data-theme',next);
+  document.getElementById('themeBtn').textContent=next==='dark'?'🌙':'☀️';
+  try{localStorage.setItem('fm-theme',next);}catch(e){}
+}
+(function(){
+  try{const s=localStorage.getItem('fm-theme');if(s){document.documentElement.setAttribute('data-theme',s);document.getElementById('themeBtn').textContent=s==='dark'?'🌙':'☀️';}}catch(e){}
+})();
+
+// MAIN TABS
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(btn.dataset.tab==='resumen'){animateChart();animateProg();}
+  });
+});
+
+// SUB TABS
+document.querySelectorAll('.sub-nav').forEach(nav=>{
+  nav.querySelectorAll('.sub-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const parent=btn.closest('.tab-pane');
+      nav.querySelectorAll('.sub-btn').forEach(b=>b.classList.remove('active'));
+      parent.querySelectorAll('.sub-pane').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      parent.querySelector('#'+btn.dataset.sub).classList.add('active');
+    });
+  });
+});
+
+// YOUTUBE lazy
+function toggleYt(btn){
+  const frame=btn.nextElementSibling;
+  const iframe=frame.querySelector('iframe');
+  if(!frame.classList.contains('open')){
+    if(!iframe.src)iframe.src=iframe.dataset.src;
+    frame.classList.add('open');
+    btn.textContent='▲ Ocultar';
+  }else{
+    frame.classList.remove('open');
+    btn.textContent='▶ Ver técnica';
+  }
+}
+
+// CHART ANIMATION
+function animateChart(){
+  const line=document.getElementById('wLine');
+  const area=document.getElementById('wArea');
+  if(!line)return;
+  line.style.transition='none';line.style.strokeDashoffset='700';
+  area.style.transition='none';area.style.opacity='0';
+  requestAnimationFrame(()=>{setTimeout(()=>{
+    line.style.transition='stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)';
+    line.style.strokeDashoffset='0';
+    area.style.transition='opacity 1.2s ease .6s';
+    area.style.opacity='1';
+  },150);});
+}
+
+// PROGRESS BAR
+function animateProg(){setTimeout(()=>{const f=document.getElementById('progFill');if(f)f.style.width='44%';},300);}
+
+// BACK TOP
+window.addEventListener('scroll',()=>{document.getElementById('backTop').classList.toggle('vis',window.scrollY>300);});
+
+// initial
+setTimeout(()=>{animateChart();animateProg();},600);
+</script>
+</body>
+</html>
